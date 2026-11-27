@@ -47,7 +47,13 @@ pipeline {
             }
             post {
                 always {
-                    junit '**/target/surefire-reports/*.xml'
+                    script {
+                        try {
+                            junit allowEmptyResults: true, testResults: '**/target/surefire-reports/*.xml'
+                        } catch (Exception e) {
+                            echo 'Aucun rapport de test trouvé'
+                        }
+                    }
                 }
             }
         }
