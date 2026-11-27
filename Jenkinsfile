@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         DOCKER_HUB_CREDENTIALS = credentials('dockerhub-credentials')
-        DOCKER_IMAGE = 'fareszghidi/autoloc'
+        DOCKER_IMAGE = 'fares2027/autoloc'
         IMAGE_TAG = "${BUILD_NUMBER}"
     }
 
